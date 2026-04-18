@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONTROL</title>
+
+<style>
+body {
+  margin:0;
+  font-family: -apple-system;
+  background: #0f0f0f;
+  color: white;
+  text-align:center;
+}
+
+h1 {
+  margin:20px;
+  font-size:28px;
+}
+
+.container {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+button {
+  width:90%;
+  max-width:400px;
+  padding:18px;
+  margin:10px;
+  font-size:20px;
+  border:none;
+  border-radius:14px;
+  color:white;
+  transition:0.2s;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.on { background:#22c55e; }
+.off { background:#ef4444; }
+.reset { background:#f59e0b; }
+.start { background:#3b82f6; }
+.status { background:#6b7280; }
+
+.footer {
+  margin-top:20px;
+  font-size:12px;
+  opacity:0.5;
+}
+</style>
+</head>
+
+<body>
+
+<h1>CONTROL</h1>
+
+<div class="container">
+  <button class="on" onclick="send('power on')">⚡ Power ON</button>
+  <button class="off" onclick="send('power off')">⛔ Power OFF</button>
+  <button class="reset" onclick="send('reset')">🔄 Reset</button>
+  <button class="start" onclick="send('start')">▶️ Start</button>
+  <button class="status" onclick="send('status')">📊 Status</button>
+</div>
+
+<div class="footer">SMS Control Panel</div>
+
+<script>
+function send(cmd){
+  window.location.href = "sms:+48733392046?body=" + cmd;
+}
+</script>
+
+</body>
+</html>
